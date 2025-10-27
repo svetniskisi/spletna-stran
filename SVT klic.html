@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moja spletna stran — PDF datoteke</title>
+  <meta name="description" content="Preprosta statična stran s prostorom za nalaganje PDF datotek.">
+  <style>
+    /* Uvoz Bricolage Grotesque */
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('fonts/BricolageGrotesque.woff2') format('woff2'),
+           url('fonts/BricolageGrotesque.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    :root{
+      --bg:#f7f7fb;
+      --card:#ffffff;
+      --accent:#2b6cb0;
+      --text:#0f1724;
+      --muted:#6b7280;
+      --radius:12px;
+      --gap:16px;
+      font-family: 'Bricolage Grotesque', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+
+    html, body{
+      height:100%;
+      margin:0;
+      color:var(--text);
+      background: linear-gradient(to bottom left, #ffffff, #3bc4ff);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .page{min-height:100vh;display:flex;flex-direction:column}
+
+    header.site-header{
+      padding:28px 20px;
+      border-bottom:1px solid rgba(15,23,36,0.25);
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+    }
+
+    .container{max-width:980px;margin:0 auto;width:100%}
+
+    .title{font-size:clamp(20px,3.2vw,28px);margin:0 0 6px}
+    .subtitle{margin:0;color:var(--muted);font-size:14px}
+
+    main.content{flex:1;padding:28px 20px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      grid-template-rows:repeat(5, 1fr);
+      gap:var(--gap);
+      align-items:stretch;
+    }
+
+    @media (max-width:800px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(12,23,40,0.06);
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      text-decoration:none;color:inherit;transition:transform .12s ease, box-shadow .12s ease;
+      min-height:110px;
+    }
+
+    .card:focus,.card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 12px 30px rgba(12,23,40,0.08);
+      outline:none;
+    }
+
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    .big-card{
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      min-height:150px;
+      background-color:#e0f0ff;
+    }
+    @media (max-width:800px){.big-card{grid-column:span 2}}
+    @media (max-width:520px){.big-card{grid-column:span 1}}
+
+    footer.site-footer{
+      background:transparent;
+      padding:18px 20px;
+      border-top:1px solid rgba(15,23,36,0.04)
+    }
+
+    .contact{
+      max-width:980px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px
+    }
+
+    .contact p{margin:0;color:var(--muted);font-size:14px}
+    .contact a{color:var(--accent);text-decoration:none}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header" role="banner">
+      <div class="container">
+        <h1 class="title">Naslov tvoje strani</h1>
+        <p class="subtitle">Pregled PDF datotek – klik na kartico za več informacij.</p>
+      </div>
+      <!-- Meni pod headerjem -->
+<nav class="sub-nav">
+  <div class="container">
+    <a href="SVT.html">Domov</a>
+    <a href="SDV SVT.html">Duhovne vaje</a>
+    <a href="SVT klic.html" class = "active">Svetniški klic</a>
+    <a href="SVT MRC.html">Mrč</a>
+    <a href="SVT omrezja.html">Socialna omrežja</a>
+    <a href="SVT MORE.html">Več ...</a>
+  </div>
+</nav>
+
+<style>
+.sub-nav .container {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.sub-nav a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--accent);
+  padding: 10px 0;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(12,23,40,0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s;
+  font-size: 14px;
+}
+
+.sub-nav a:hover,
+.sub-nav a:focus {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(12,23,40,0.08);
+}
+
+.sub-nav a.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+}
+</style>
+
+    </header>
+
+    <main class="content" role="main">
+      <div class="container">
+        <div class="grid" aria-label="PDF datoteke">
+
+          <!-- Poudarjena PDF kartica -->
+          <div class="card big-card">
+            <h3>Poudarjen PDF</h3>
+            <p>Naslov datoteke: Poudarjen-dokument.pdf</p>
+          </div>
+
+          <!-- Ostale PDF kartice -->
+          <div class="card">
+            <h3>PDF 1</h3>
+            <p>Naslov datoteke: Dokument1.pdf</p>
+          </div>
+
+          <div class="card">
+            <h3>PDF 2</h3>
+            <p>Naslov datoteke: Dokument2.pdf</p>
+          </div>
+
+          <div class="card">
+            <h3>PDF 3</h3>
+            <p>Naslov datoteke: Dokument3.pdf</p>
+          </div>
+
+          <div class="card">
+            <h3>PDF 4</h3>
+            <p>Naslov datoteke: Dokument4.pdf</p>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="contact">
+        <p>Kontakt: <a href="mailto:tvoje.ime@primer.si">tvoje.ime@primer.si</a> | Tel: <a href="tel:+38640123456">+386 40 123 456</a></p>
+        <p style="color:var(--muted);font-size:13px">© <span id="year"></span> Tvoje ime</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('.card').forEach(c=>{c.setAttribute('tabindex','0')});
+
+    document.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('keydown', e=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          // Če želiš, lahko tukaj dodaš link do PDF, npr. c.getAttribute('data-href')
+        }
+      });
+    });
+  </script>
+</body>
+</html>
